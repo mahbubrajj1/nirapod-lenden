@@ -1,0 +1,128 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 1 (Organic & Earthy) - Modified for Fintech Trust",
+  "reasoning": "A trusted escrow and marketplace for Bangladesh needs to feel perfectly grounded, secure, and clear. Dark mode feels too 'crypto/hacker' for general merchants. We are using deep forest green (reflecting Bangladesh's flag and financial growth) with warm, organic off-whites to make trust feel tactile and natural, not sterile.",
+  "color_palette": {
+    "background": {
+      "main": "#FAFAEE",
+      "surface": "#FFFFFF",
+      "surface_alt": "#F3F4E9"
+    },
+    "primary": {
+      "main": "#0D4F38",
+      "hover": "#13694A",
+      "foreground": "#FFFFFF"
+    },
+    "secondary": {
+      "main": "#CD5C41",
+      "hover": "#E06B4E",
+      "foreground": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#17211C",
+      "secondary": "#4B5A52",
+      "muted": "#7A8A81"
+    },
+    "status": {
+      "success": "#1E7D5B",
+      "warning": "#F2A633",
+      "error": "#D33F3F",
+      "info": "#2977A8"
+    },
+    "border": {
+      "default": "#E4E8DF",
+      "focus": "#0D4F38"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "headings": "'Cabinet Grotesk', sans-serif",
+      "body": "'Manrope', sans-serif",
+      "accent": "'Space Mono', monospace"
+    },
+    "rules": {
+      "h1": "text-5xl lg:text-6xl tracking-tight leading-none font-bold",
+      "h2": "text-3xl lg:text-4xl tracking-tight leading-tight font-semibold",
+      "h3": "text-2xl font-medium tracking-tight",
+      "body": "text-base leading-relaxed text-[#4B5A52]",
+      "labels": "text-xs font-bold uppercase tracking-[0.2em] text-[#7A8A81]"
+    }
+  },
+  "layout": {
+    "spacing_system": "Generous (p-6, p-8, p-12, p-24) to create a premium, unhurried feeling for financial decisions.",
+    "container_padding": "px-6 md:px-12 lg:px-24",
+    "grids": {
+      "marketing": "Mode A (Tetris Grid) - Asymmetrical, bento-box layouts for homepage features.",
+      "dashboard": "Mode B (Control Room Grid) - Dense, strictly aligned grids for the escrow dashboard.",
+      "marketplace": "Grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 or gap-8 with pure HTML/Tailwind standard cards."
+    },
+    "surfaces": {
+      "header": "Crystal Glassmorphism: backdrop-blur-xl bg-[#FAFAEE]/80 border-b border-[#E4E8DF]/50 shadow-sm",
+      "cards": "Flat background, 1px border-[#E4E8DF], rounded-2xl. Hover: -translate-y-1 shadow-lg border-[#0D4F38]/30 transition-all duration-300",
+      "dashboard_panels": "Neumorphic variants avoided. Strict 1px flat borders with tight padding."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#0D4F38] text-white rounded-full px-8 py-3 font-semibold hover:bg-[#13694A] transition-colors focus:ring-2 focus:ring-[#1E7D5B] focus:ring-offset-2",
+      "secondary": "bg-[#F3F4E9] text-[#0D4F38] border border-[#E4E8DF] rounded-full px-8 py-3 font-semibold hover:bg-[#E4E8DF] transition-colors"
+    },
+    "inputs": {
+      "style": "bg-white border border-[#E4E8DF] rounded-xl px-4 py-3 focus:border-[#0D4F38] focus:ring-1 focus:ring-[#0D4F38] outline-none text-[#17211C]"
+    },
+    "badges": {
+      "verified_seller": "bg-[#E2F2EB] text-[#1E7D5B] border border-[#1E7D5B]/20 rounded-full px-3 py-1 text-xs font-bold flex items-center gap-1",
+      "escrow_status": "rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
+    }
+  },
+  "motion": {
+    "hover": "transform transition-all duration-200 ease-out",
+    "entrance": "Staggered fade-up for marketplace grids and dashboard lists using Framer Motion.",
+    "interactions": "Click scale-down (0.98) on major buttons to feel tactile and responsive."
+  },
+  "accessibility": {
+    "contrast": "All text must pass APCA and WCAG AA standards. Hover states explicitly define text color.",
+    "motion": "Respect prefers-reduced-motion media query.",
+    "testing": "MANDATORY data-testid attributes on all interactive elements (e.g., data-testid='login-button', data-testid='create-escrow-submit')."
+  },
+  "media": {
+    "strategy": "High-quality, contextual imagery. Use close-ups and rich details.",
+    "image_urls": {
+      "hero_background": {
+        "url": "https://images.unsplash.com/photo-1633788989414-8a8d43ff985e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwzfHxkaGFrYSUyMGNpdHklMjBiYW5nbGFkZXNofGVufDB8fHx8MTc4MjYyMzYwMnww&ixlib=rb-4.1.0&q=85",
+        "description": "Dhaka city street - to be used with a heavy overlay (e.g., bg-[#0D4F38]/90) for the hero section background to ground it locally."
+      },
+      "secure_transaction": {
+        "url": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxzZWN1cmUlMjBvbmxpbmUlMjBwYXltZW50JTIwcGhvbmV8ZW58MHx8fHwxNzgyNjIzNjAyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Person using laptop/card - for the 'Buy Safely' feature block."
+      },
+      "trust_handshake": {
+        "url": "https://images.pexels.com/photos/4963359/pexels-photo-4963359.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Business handshake - for the 'Contract-based Transactions' feature block."
+      },
+      "marketplace_placeholder_1": {
+        "url": "https://images.unsplash.com/photo-1573739022854-abceaeb585dc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwxfHxzbWFydHBob25lJTIwZmxhdGxheXxlbnwwfHx8fDE3ODI2MjM2MDJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Smartphone item - for marketplace listings."
+      },
+      "marketplace_placeholder_2": {
+        "url": "https://images.unsplash.com/photo-1690052591883-31fe33e2c5ab?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHx1c2VkJTIwY2FyJTIwc3RyZWV0fGVufDB8fHx8MTc4MjYyMzYwM3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Used car - for marketplace listings."
+      }
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use crisp, consistent icons. 24px default for UI, larger with backgrounds for feature highlights."
+  },
+  "instructions_to_main_agent": [
+    "Build the platform strictly following this color palette and typography.",
+    "The Hero section should use the Dhaka city image with a strong #0D4F38 overlay (opacity 85-90%) so text is legible.",
+    "Use pure HTML/Tailwind for the marketing homepage bento grids to ensure layout flexibility. Avoid Shadcn for standard layout sections.",
+    "Use Shadcn components for the Escrow Dashboard, Auth modals, Tables, and Forms.",
+    "All cards/containers must have generous padding (p-6 to p-8).",
+    "Include specific 'Verified Seller' badges on the marketplace listings to emphasize trust.",
+    "Ensure the escrow flow (Created -> Funded -> Delivered -> Released) has a visual step progress indicator using the status colors.",
+    "Every clickable or interactive element MUST have a descriptive data-testid.",
+    "Ensure all generated components use .jsx extensions or standard react structures based on the provided environment."
+  ]
+}
