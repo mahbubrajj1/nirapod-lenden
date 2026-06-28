@@ -644,10 +644,15 @@ async def wallet(request: Request):
 @api_router.post("/wallet/withdraw")
 async def withdraw(data: WithdrawInput, request: Request):
     user = await get_current_user(request)
-    fresh = await db.users.find_one({"user_id": user["user_id"]})
-    if data.amount <= 0 or data.amount > fresh.get("wallet_balance", 0):
+    if data.amount <= 0:
+        raise HTTPException(status_code=400, detail="Amount must be greater than 0")
+    # Atomic conditional decrement to prevent overspend on concurrent withdrawals
+    res = await db.users.update_one(
+        {"user_id": user["user_id"], "wallet_balance": {"$gte": data.amount}},
+        {"$inc": {"wallet_balance": -data.amount}},
+    )
+    if res.modified_count == 0:
         raise HTTPException(status_code=400, detail="Insufficient balance")
-    await db.users.update_one({"user_id": user["user_id"]}, {"$inc": {"wallet_balance": -data.amount}})
     await db.wallet_history.insert_one({
         "id": gen_id("wh"), "user_id": user["user_id"], "type": "debit",
         "amount": data.amount, "note": f"Withdrawal to {data.method.upper()} ({data.account_number})",
