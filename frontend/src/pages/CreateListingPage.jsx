@@ -91,7 +91,7 @@ export default function CreateListingPage() {
             {form.images.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {form.images.map((src, i) => (
-                  <div key={i} className="relative h-20 w-20 overflow-hidden rounded-lg border border-nl-border">
+                  <div key={`${src}-${i}`} className="relative h-20 w-20 overflow-hidden rounded-lg border border-nl-border">
                     <img src={src} alt="" className="h-full w-full object-cover" />
                     <button type="button" onClick={() => set("images", form.images.filter((_, idx) => idx !== i))} className="absolute right-1 top-1 rounded-full bg-black/60 p-0.5 text-white"><X className="h-3 w-3" /></button>
                   </div>

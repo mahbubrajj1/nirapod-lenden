@@ -53,7 +53,7 @@ export default function ListingDetailPage() {
             {images.length > 1 && (
               <div className="mt-3 flex gap-3">
                 {images.map((src, i) => (
-                  <button key={i} onClick={() => setActive(i)} className={`h-20 w-20 overflow-hidden rounded-xl border-2 ${active === i ? "border-nl-primary" : "border-transparent"}`}>
+                  <button key={`${src}-${i}`} onClick={() => setActive(i)} className={`h-20 w-20 overflow-hidden rounded-xl border-2 ${active === i ? "border-nl-primary" : "border-transparent"}`}>
                     <img src={src} alt="" className="h-full w-full object-cover" />
                   </button>
                 ))}

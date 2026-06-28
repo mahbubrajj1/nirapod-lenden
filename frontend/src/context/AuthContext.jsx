@@ -43,7 +43,10 @@ export function AuthProvider({ children }) {
   const logout = async () => {
     try {
       await api.post("/auth/logout");
-    } catch (e) {}
+    } catch (e) {
+      // Non-fatal: clear local session regardless of server response.
+      console.warn("Logout request failed; clearing local session.", e);
+    }
     clearToken();
     setUser(false);
   };

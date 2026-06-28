@@ -198,7 +198,7 @@ export default function HomePage() {
                 "https://images.unsplash.com/photo-1573739022854-abceaeb585dc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwxfHxzbWFydHBob25lJTIwZmxhdGxheXxlbnwwfHx8fDE3ODI2MjM2MDJ8MA&ixlib=rb-4.1.0&q=85",
                 "https://images.unsplash.com/photo-1690052591883-31fe33e2c5ab?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHx1c2VkJTIwY2FyJTIwc3RyZWV0fGVufDB8fHx8MTc4MjYyMzYwM3ww&ixlib=rb-4.1.0&q=85",
               ].map((src, i) => (
-                <img key={i} src={src} alt="" className={`w-full rounded-2xl object-cover ${i === 0 ? "aspect-square" : "aspect-square mt-8"}`} />
+                <img key={src} src={src} alt="" className={`w-full rounded-2xl object-cover ${i === 0 ? "aspect-square" : "aspect-square mt-8"}`} />
               ))}
             </div>
           </div>
