@@ -7,6 +7,30 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ["'Cabinet Grotesk'", "'Manrope'", "sans-serif"],
+        sans: ["'Manrope'", "'Hind Siliguri'", "sans-serif"],
+        mono: ["'Space Mono'", "monospace"],
+      },
+      colors: {
+        nl: {
+          bg: '#FAFAEE',
+          surface: '#FFFFFF',
+          surfaceAlt: '#F3F4E9',
+          primary: '#0D4F38',
+          primaryHover: '#13694A',
+          secondary: '#CD5C41',
+          secondaryHover: '#E06B4E',
+          text: '#17211C',
+          textSecondary: '#4B5A52',
+          textMuted: '#7A8A81',
+          border: '#E4E8DF',
+          success: '#1E7D5B',
+          warning: '#F2A633',
+          error: '#D33F3F',
+          info: '#2977A8',
+        },
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
