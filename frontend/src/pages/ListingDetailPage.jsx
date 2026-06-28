@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import Layout from "../components/Layout";
 import api from "../lib/api";
 import { useAuth } from "../context/AuthContext";
+import { useLang } from "../context/LanguageContext";
 import { ArrowLeft, BadgeCheck, MapPin, ShieldCheck, Tag } from "lucide-react";
 
 const taka = (n) => `৳${Number(n || 0).toLocaleString("en-BD")}`;
@@ -12,6 +13,7 @@ const FALLBACK = "https://images.unsplash.com/photo-1573739022854-abceaeb585dc?c
 export default function ListingDetailPage() {
   const { id } = useParams();
   const { user } = useAuth();
+  const { t } = useLang();
   const navigate = useNavigate();
   const [listing, setListing] = useState(null);
   const [active, setActive] = useState(0);
@@ -42,7 +44,7 @@ export default function ListingDetailPage() {
     <Layout>
       <div className="mx-auto max-w-6xl px-6 py-10 md:px-12">
         <Link to="/marketplace" className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-nl-textSecondary hover:text-nl-primary">
-          <ArrowLeft className="h-4 w-4" /> Back to marketplace
+          <ArrowLeft className="h-4 w-4" /> {t("listing.back")}
         </Link>
         <div className="grid gap-10 lg:grid-cols-2">
           {/* Gallery */}
@@ -82,21 +84,21 @@ export default function ListingDetailPage() {
               )}
               <div className="flex-1">
                 <p className="font-semibold text-nl-text">{listing.seller_name}</p>
-                <p className="flex items-center gap-1 text-xs font-semibold text-nl-success"><BadgeCheck className="h-4 w-4" /> Verified Seller{listing.seller?.seller_tier ? ` • ${listing.seller.seller_tier.replace("_", " ")}` : ""}</p>
+                <p className="flex items-center gap-1 text-xs font-bold text-nl-gold"><BadgeCheck className="h-4 w-4" /> {t("common.verifiedSeller")}{listing.seller?.seller_tier ? ` • ${t(`roles.${listing.seller.seller_tier}`)}` : ""}</p>
               </div>
             </div>
 
             {/* Buy */}
             {!isOwner && (
               <div className="mt-6 rounded-2xl border border-nl-primary/20 bg-nl-primary/5 p-5">
-                <p className="flex items-center gap-2 font-semibold text-nl-primary"><ShieldCheck className="h-5 w-5" /> Buy safely with escrow</p>
-                <p className="mt-1 text-sm text-nl-textSecondary">Your payment is held until you confirm delivery. Enter the seller's email/phone on the next step.</p>
+                <p className="flex items-center gap-2 font-semibold text-nl-primary"><ShieldCheck className="h-5 w-5" /> {t("listing.buyTitle")}</p>
+                <p className="mt-1 text-sm text-nl-textSecondary">{t("listing.buyDesc")}</p>
                 <button data-testid="buy-escrow-btn" onClick={buyViaEscrow} className="mt-4 w-full rounded-full bg-nl-primary px-6 py-3 font-semibold text-white hover:bg-nl-primaryHover btn-press">
-                  Buy with Escrow
+                  {t("listing.buyBtn")}
                 </button>
               </div>
             )}
-            {isOwner && <p className="mt-6 rounded-xl bg-nl-surfaceAlt p-4 text-sm text-nl-textSecondary">This is your listing.</p>}
+            {isOwner && <p className="mt-6 rounded-xl bg-nl-surfaceAlt p-4 text-sm text-nl-textSecondary">{t("listing.yours")}</p>}
           </div>
         </div>
       </div>

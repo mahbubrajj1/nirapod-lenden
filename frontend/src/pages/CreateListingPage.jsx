@@ -4,11 +4,13 @@ import { toast } from "sonner";
 import Layout from "../components/Layout";
 import api, { formatApiError } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
+import { useLang } from "../context/LanguageContext";
 import { ArrowLeft, Loader2, ImagePlus, X, ShieldAlert } from "lucide-react";
 
 export default function CreateListingPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { t } = useLang();
   const [categories, setCategories] = useState([]);
   const [form, setForm] = useState({
     title: "", description: "", price: "", category: "Electronics",
@@ -20,7 +22,7 @@ export default function CreateListingPage() {
   useEffect(() => { api.get("/categories").then((r) => setCategories(r.data)); }, []);
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
-  const inputCls = "w-full rounded-xl border border-nl-border bg-white px-4 py-3 outline-none focus:border-nl-primary focus:ring-1 focus:ring-nl-primary";
+  const inputCls = "w-full rounded-xl border border-nl-border bg-nl-surfaceAlt px-4 py-3 outline-none transition-all focus:bg-white focus:border-nl-primary focus:ring-2 focus:ring-nl-primary/15";
 
   const addImage = () => {
     if (imgUrl.trim()) { set("images", [...form.images, imgUrl.trim()]); setImgUrl(""); }
@@ -45,9 +47,9 @@ export default function CreateListingPage() {
       <Layout>
         <div className="mx-auto max-w-lg px-6 py-20 text-center">
           <ShieldAlert className="mx-auto h-12 w-12 text-nl-warning" />
-          <h1 className="mt-4 font-display text-2xl font-bold text-nl-text">Verification required</h1>
-          <p className="mt-2 text-nl-textSecondary">Only verified sellers can post marketplace listings. Complete verification to continue.</p>
-          <Link to="/verify" className="mt-6 inline-block rounded-full bg-nl-primary px-7 py-3 font-semibold text-white btn-press">Get verified</Link>
+          <h1 className="mt-4 font-display text-2xl font-bold text-nl-text">{t("verify.required")}</h1>
+          <p className="mt-2 text-nl-textSecondary">{t("verify.requiredDesc")}</p>
+          <Link to="/verify" className="mt-6 inline-block rounded-full bg-nl-primary px-7 py-3 font-semibold text-white btn-press">{t("verify.getVerified")}</Link>
         </div>
       </Layout>
     );
@@ -55,37 +57,36 @@ export default function CreateListingPage() {
 
   return (
     <Layout>
-      <div className="mx-auto max-w-2xl px-6 py-12 md:px-12">
+      <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
         <Link to="/marketplace" className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-nl-textSecondary hover:text-nl-primary">
-          <ArrowLeft className="h-4 w-4" /> Back
+          <ArrowLeft className="h-4 w-4" /> {t("common.back")}
         </Link>
-        <h1 className="font-display text-3xl font-bold text-nl-text">Post a Listing</h1>
-        <p className="mt-2 text-nl-textSecondary">List your new or used product on the marketplace.</p>
+        <h1 className="font-display text-3xl font-bold text-nl-text">{t("listingForm.title")}</h1>
+        <p className="mt-2 text-nl-textSecondary">{t("listingForm.subtitle")}</p>
 
         <form onSubmit={submit} className="mt-8 space-y-5">
-          <input data-testid="listing-title-input" className={inputCls} placeholder="Title e.g. Samsung Galaxy S22" value={form.title} onChange={(e) => set("title", e.target.value)} required />
-          <textarea data-testid="listing-desc-input" rows={4} className={inputCls} placeholder="Describe the product, condition, specs…" value={form.description} onChange={(e) => set("description", e.target.value)} required />
+          <input data-testid="listing-title-input" className={inputCls} placeholder={t("listingForm.titlePlaceholder")} value={form.title} onChange={(e) => set("title", e.target.value)} required />
+          <textarea data-testid="listing-desc-input" rows={4} className={inputCls} placeholder={t("listingForm.descPlaceholder")} value={form.description} onChange={(e) => set("description", e.target.value)} required />
           <div className="grid gap-4 sm:grid-cols-2">
-            <input data-testid="listing-price-input" type="number" min="1" className={inputCls} placeholder="Price (৳)" value={form.price} onChange={(e) => set("price", e.target.value)} required />
-            <input data-testid="listing-location-input" className={inputCls} placeholder="Location e.g. Dhaka" value={form.location} onChange={(e) => set("location", e.target.value)} required />
+            <input data-testid="listing-price-input" type="number" min="1" className={inputCls} placeholder={t("listingForm.price")} value={form.price} onChange={(e) => set("price", e.target.value)} required />
+            <input data-testid="listing-location-input" className={inputCls} placeholder={t("listingForm.location")} value={form.location} onChange={(e) => set("location", e.target.value)} required />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <select data-testid="listing-category-select" className={inputCls} value={form.category} onChange={(e) => set("category", e.target.value)}>
               {categories.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
             <select data-testid="listing-condition-select" className={inputCls} value={form.condition} onChange={(e) => set("condition", e.target.value)}>
-              <option value="new">New</option>
-              <option value="used">Used</option>
+              <option value="new">{t("listingForm.newOpt")}</option>
+              <option value="used">{t("listingForm.usedOpt")}</option>
             </select>
           </div>
 
-          {/* Images */}
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-nl-text">Image URLs</label>
+            <label className="mb-1.5 block text-sm font-semibold text-nl-text">{t("listingForm.imageUrls")}</label>
             <div className="flex gap-2">
-              <input data-testid="listing-image-input" className={inputCls} placeholder="Paste an image URL" value={imgUrl} onChange={(e) => setImgUrl(e.target.value)} />
+              <input data-testid="listing-image-input" className={inputCls} placeholder={t("listingForm.pasteUrl")} value={imgUrl} onChange={(e) => setImgUrl(e.target.value)} />
               <button type="button" data-testid="add-image-btn" onClick={addImage} className="flex shrink-0 items-center gap-1 rounded-xl border border-nl-border bg-white px-4 font-semibold text-nl-primary hover:bg-nl-surfaceAlt">
-                <ImagePlus className="h-4 w-4" /> Add
+                <ImagePlus className="h-4 w-4" /> {t("listingForm.add")}
               </button>
             </div>
             {form.images.length > 0 && (
@@ -98,11 +99,11 @@ export default function CreateListingPage() {
                 ))}
               </div>
             )}
-            <p className="mt-1 text-xs text-nl-textMuted">Optional — a placeholder is used if none added.</p>
+            <p className="mt-1 text-xs text-nl-textMuted">{t("listingForm.optionalImg")}</p>
           </div>
 
           <button data-testid="listing-submit-btn" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-full bg-nl-primary px-6 py-3.5 font-semibold text-white hover:bg-nl-primaryHover btn-press disabled:opacity-60">
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />} Publish Listing
+            {loading && <Loader2 className="h-4 w-4 animate-spin" />} {t("listingForm.publish")}
           </button>
         </form>
       </div>

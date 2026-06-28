@@ -1,26 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --nl-bg: #FAFAEE;
+  --nl-bg: #FDFCFA;
+  --nl-bg-alt: #F3F4F1;
   --nl-surface: #FFFFFF;
-  --nl-surface-alt: #F3F4E9;
-  --nl-primary: #0D4F38;
-  --nl-primary-hover: #13694A;
-  --nl-secondary: #CD5C41;
-  --nl-text: #17211C;
-  --nl-text-secondary: #4B5A52;
-  --nl-text-muted: #7A8A81;
-  --nl-border: #E4E8DF;
+  --nl-primary: #0A2E26;
+  --nl-primary-hover: #07211B;
+  --nl-gold: #C1A661;
+  --nl-mint: #00E599;
+  --nl-text: #111827;
+  --nl-text-secondary: #4B5563;
+  --nl-text-muted: #9CA3AF;
+  --nl-border: #E5E7EB;
 }
 
 * {
   border-color: var(--nl-border);
 }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -32,22 +34,25 @@ body {
 }
 
 .font-display {
-  font-family: 'Cabinet Grotesk', 'Manrope', sans-serif;
+  font-family: 'Outfit', 'Anek Bangla', sans-serif;
 }
 
 .font-mono-accent {
   font-family: 'Space Mono', monospace;
 }
 
+/* When Bangla is active, prefer Bangla-optimized fonts */
+html[lang="bn"] body { font-family: 'Hind Siliguri', 'Manrope', sans-serif; }
+html[lang="bn"] .font-display { font-family: 'Anek Bangla', 'Outfit', sans-serif; }
+
 ::selection {
   background: var(--nl-primary);
   color: #fff;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--nl-surface-alt); }
-::-webkit-scrollbar-thumb { background: #c6cdbf; border-radius: 8px; }
+::-webkit-scrollbar-track { background: var(--nl-bg-alt); }
+::-webkit-scrollbar-thumb { background: #d6dad2; border-radius: 8px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--nl-text-muted); }
 
 .nl-grain {
@@ -55,11 +60,17 @@ body {
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.animate-fade-up { animation: fade-up 0.6s ease-out both; }
+.animate-fade-up { animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up { animation: none; }
+  .animate-fade-up, .animate-float { animation: none; }
 }
